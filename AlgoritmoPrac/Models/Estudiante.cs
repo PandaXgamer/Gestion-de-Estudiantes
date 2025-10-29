@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
 public abstract class Estudiante
 {
 	public string Nombre { get; set; }
@@ -17,11 +12,13 @@ public abstract class Estudiante
 		Matricula = matricula;
 	}
 
-	// Método polimórfico
+	// Método de polimors
 	public abstract double CalcularNotaFinal();
 
 	public virtual void MostrarInfo()
 	{
 		Console.WriteLine($"{Matricula} - {Nombre} | Nota Final: {CalcularNotaFinal():F2}");
 	}
+
+
 }

@@ -1,4 +1,8 @@
-﻿public class Program
+﻿using System;
+using System.Collections.Generic;
+using System.Reflection;
+
+public class Program
 {
 	public static void Main()
 	{
@@ -9,16 +13,16 @@
 		asignatura.AgregarGrupo(grupoA);
 		docente.AgregarAsignatura(asignatura);
 
-		Console.WriteLine("=== Registro de Estudiantes ===");
+		Console.WriteLine("Registro de Estudiantes ");
 
-		// Entrada por teclado
+		// Entrada de estudiantes
 		for (int i = 0; i < 3; i++)
 		{
 			Console.Write("\nNombre del estudiante: ");
 			string nombre = Console.ReadLine();
 			Console.Write("Matrícula: ");
 			int matricula = int.Parse(Console.ReadLine());
-			Console.Write("Tipo (1=Presencial, 2=Distancia): ");
+			Console.Write("Tipo (1=Presencial, 2=Virtual): ");
 			int tipo = int.Parse(Console.ReadLine());
 
 			Estudiante est = tipo == 1 ?
@@ -29,17 +33,41 @@
 		}
 
 		Console.WriteLine("\n=== Registro de Notas ===");
-		foreach (var est in grupoA.GetType()
-			.GetField("estudiantes", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-			.GetValue(grupoA) as List<Estudiante>)
+
+		
+		Type tipoGrupo = grupoA.GetType();
+
+		
+		FieldInfo campoEstudiantes = tipoGrupo.GetField("estudiantes", BindingFlags.NonPublic | BindingFlags.Instance);
+
+		if (campoEstudiantes != null)
 		{
-			Console.WriteLine($"\nEstudiante: {est.Nombre}");
-			Console.Write("Nota Examen: ");
-			est.NotaExamen = double.Parse(Console.ReadLine());
-			Console.Write("Nota Práctica: ");
-			est.NotaPractica = double.Parse(Console.ReadLine());
+			//Obtener el valor del campo
+			var lista = campoEstudiantes.GetValue(grupoA) as List<Estudiante>;
+
+			if (lista != null)
+			{
+				
+				foreach (var est in lista)
+				{
+					Console.WriteLine($"\nEstudiante: {est.Nombre}");
+					Console.Write("Nota Examen: ");
+					est.NotaExamen = double.Parse(Console.ReadLine() ?? "0");
+					Console.Write("Nota Práctica: ");
+					est.NotaPractica = double.Parse(Console.ReadLine() ?? "0");
+				}
+			}
+			else
+			{
+				Console.WriteLine("No se pudo obtener la lista de estudiantes");
+			}
+		}
+		else
+		{
+			Console.WriteLine("No se encontró el campo estudiantes en la clase Grupo.");
 		}
 
+		// Mostrar datos finales del docente
 		docente.MostrarAsignaturas();
 	}
 }

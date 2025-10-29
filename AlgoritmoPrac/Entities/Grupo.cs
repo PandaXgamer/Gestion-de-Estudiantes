@@ -1,6 +1,4 @@
-﻿
-
-using AlgoritmoPrac.Models;
+﻿using AlgoritmoPrac.Models;
 
 public class Grupo
 {

@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
 public class Asignatura
 {
 	public string Nombre { get; set; }
@@ -18,7 +13,7 @@ public class Asignatura
 
 	public void MostrarReporte()
 	{
-		Console.WriteLine($"\n===== Reporte de Asignatura: {Nombre} =====");
+		Console.WriteLine($"\n== Reporte de Asignatura: {Nombre} ==");
 		foreach (var g in grupos)
 		{
 			g.MostrarListado();
